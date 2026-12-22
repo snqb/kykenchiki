@@ -168,10 +168,14 @@ select{appearance:auto;border-radius:8px;padding:5px;border:1px solid var(--line
   .actions{gap:10px;margin-top:12px}.actions button{height:49px;font-size:15px;border-radius:14px}
   .tabs button{font-size:14px}h1{font-size:28px}.tiles{gap:11px}
 }
+@media(max-width:620px){
+  #favorites span{display:none}
+  #favorites b{position:absolute;font-size:10px;top:1px;right:-8px;line-height:15px;min-width:15px}
+}
 @media(max-width:550px){
-  nav{gap:15px}#favorites span,#language .icon:first-child{display:none}#favorites b{position:absolute;font-size:10px;top:1px;right:-8px;line-height:15px;min-width:15px}
+  nav{gap:15px}#language .icon:first-child{display:none}
   .bar{height:62px}nav .primary{gap:7px;height:38px;padding:0 14px}nav .icon{width:19px;height:19px}#language{font-size:13px;gap:2px}
-  .brand{font-size:26px}.brand img{width:31px;height:31px}
+  .brand{font-size:clamp(20px,5.8vw,26px);gap:5px}.brand img{width:28px;height:28px}
   main{padding-top:14px;gap:21px}.paper{aspect-ratio:1.08}
   #profiles button{padding:7px 12px;font-size:12px}#identity{font-size:11px}#identity b{font-size:13px}
   .person{font-size:clamp(10px,2.9vw,12px);line-height:13px}#panel[data-tab=looks] .tile>svg{height:calc(100% - 14px)}
@@ -191,8 +195,9 @@ select{appearance:auto;border-radius:8px;padding:5px;border:1px solid var(--line
   .lock .icon{width:17px;height:17px}footer.wrap{font-size:11px}footer>div{gap:6px}#modal-body{padding:18px}.modal-header{margin-bottom:14px}h2{font-size:22px}
   dialog .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.remove{width:26px;height:26px;top:3px;right:3px}
 }
-@media(max-width:380px){.brand{font-size:23px}nav{gap:11px}nav .primary{font-size:13px;padding:0 11px}#reset{padding:0 12px}.actions button{font-size:13px;gap:7px}#backgrounds{gap:7px}.swatch{width:18px;height:18px}.row-title{font-size:13px}}
+@media(max-width:380px){nav{gap:11px}nav .primary{font-size:13px;padding:0 11px}#reset{padding:0 12px}.actions button{font-size:13px;gap:7px}#backgrounds{gap:7px}.swatch{width:18px;height:18px}.row-title{font-size:13px}}
 @media(max-width:350px){
+  #download{font-size:0;gap:0;width:40px}footer .dot,#tagline{display:none}
   #reset{min-width:42px;font-size:0;gap:0}nav{gap:9px}.brand{gap:3px}#backgrounds{gap:6px;padding-inline:8px}
   .tabs button{font-size:9px}.tabs{gap:1px}.paper{aspect-ratio:1}
   #profiles button{padding:7px 9px;font-size:11px}#identity{font-size:10px}.collection{gap:5px}

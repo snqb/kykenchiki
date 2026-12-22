@@ -1,4 +1,4 @@
-// Additional Kiyiz vector layers. Coordinates follow the same head and wrist anchors as parts.js.
+// Additional Kykenchiki vector layers. Coordinates follow the same head and wrist anchors as parts.js.
 (() => {
   const commonJS=typeof module!=='undefined' && module.exports;
   const P=commonJS?require('./parts.js'):window.KiyizParts;

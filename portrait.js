@@ -111,7 +111,7 @@
     const scale=Math.min(1.39,398/(245-y));
     const transform=`translate(256 ${435-scale*245}) scale(${scale}) translate(-48 0)`;
     const backdrop=background?`<rect width="512" height="512" fill="${background}"/>`:'';
-    const credit='<title>Kiyiz</title><desc>Characters of Kyrgyzstan with CC0 Open Peeps elements by Pablo Stanley.</desc>';
+    const credit='<title>Kykenchiki</title><desc>Characters of Kyrgyzstan with CC0 Open Peeps elements by Pablo Stanley.</desc>';
     return svg('0 0 512 512',credit+backdrop+`<g transform="${transform}">${body}</g>`,size);
   }
   Object.assign(K,{artwork,palette});

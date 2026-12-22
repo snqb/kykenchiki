@@ -67,6 +67,7 @@ test('offline scripts and npm generate identical valid portraits', () => {
 test('SVG size, background, ink and image data URI', () => {
   const options = { seed: 'Sam', size: 96, background: '#1d3bA7' };
   const svg = generate(options);
+  assert.match(svg, /<title>Kykenchiki<\/title>/);
   assert.match(svg, /width="96" height="96" viewBox="0 0 512 512"/);
   assert.match(svg, /<rect width="512" height="512" fill="#1d3bA7"\/>/);
   assert.equal(dataUri(options), 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));

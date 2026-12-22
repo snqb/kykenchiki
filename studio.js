@@ -55,6 +55,7 @@
       colors:['Сары','Шабдалы','Кызгылт','Сирень','Көгүлтүр','Ачык жашыл','Ак','Фонсуз']}
   };
   const tabs=['looks',...Object.keys(K.groups)];
+  // Keep the original storage key so returning visitors retain their portraits and language.
   const store='kiyiz:studio:1';
   const modal=$('#modal');
   const first=gender=>K.presets[K.profiles[gender].outfit[0]];
@@ -104,7 +105,7 @@
     label('favorites','heart',`<span>${t.favorites}</span>${saved.length?`<b>${saved.length}</b>`:''}`);
   }
   function setup(){
-    t=words[lang];document.documentElement.lang=lang;document.title=`Kiyiz — ${t.tagline}`;
+    t=words[lang];document.documentElement.lang=lang;document.title=`Kykenchiki — ${t.tagline}`;
     label('language','globe',(lang==='ky'?'KG':'RU')+icon('chevron'));
     for(const button of document.querySelectorAll('[data-lang]')) button.setAttribute('aria-pressed',button.dataset.lang===lang);
     label('download','download',t.download);label('undo','undo');label('redo','redo');label('reset','reset',t.reset);label('shuffle','shuffle',t.shuffle);label('expand','expand');
@@ -377,7 +378,7 @@
       try {
         const output=type==='png'?await raster(file,size):file;
         if(!button.isConnected || !modal.open)return;
-        download(output,`kiyiz-${state.outfit+1}.${type}`);
+        download(output,`kykenchiki-${state.outfit+1}.${type}`);
         modal.close();
       }catch{if(button.isConnected)$('#error').textContent=t.failed;}
       finally{button.disabled=false;}
