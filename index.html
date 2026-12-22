@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiyiz — Конструктор персонажей</title>
+  <link rel="icon" href="assets/kiyiz.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="assets/parts.js"></script>
+  <script defer src="assets/neighbors.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="portrait.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <header><div class="bar wrap">
+    <div class="brand"><img src="assets/kiyiz.svg" width="42" height="42" alt="">Kiyiz</div>
+    <nav>
+      <div class="language">
+        <button id="language" aria-expanded="false" aria-controls="languages"></button>
+        <div id="languages" hidden><button lang="ru" data-lang="ru">Русский</button><button lang="ky" data-lang="ky">Кыргызча</button></div>
+      </div>
+      <button id="favorites"></button>
+      <button id="download" class="primary"></button>
+    </nav>
+  </div></header>
+  <main class="wrap">
+    <section class="workbench">
+      <div class="paper">
+        <div id="portrait" role="img"></div>
+        <div class="history controls"><button id="undo"></button><button id="redo"></button></div>
+        <button id="like" class="controls"></button>
+        <div id="backgrounds" class="controls" role="group"></div>
+        <button id="expand" class="controls"></button>
+      </div>
+      <div class="actions"><button id="shuffle"></button><button id="reset"></button></div>
+    </section>
+    <section class="editor">
+      <h1><span></span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 24C6 17 9 8 12 5M15 27Q23 16 30 13M20 35Q30 31 37 32"/></svg></h1>
+      <div class="collection">
+        <div id="profiles" role="group">
+          <button data-profile="female"></button><button data-profile="male"></button>
+        </div>
+        <span id="identity"></span>
+      </div>
+      <div class="tabs" role="tablist"></div>
+      <div id="panel" role="tabpanel"></div>
+    </section>
+  </main>
+  <footer class="wrap"><div><span>Kiyiz</span> <span class="dot"></span> <span id="tagline"></span></div><a href="https://www.openpeeps.com/" target="_blank" rel="noreferrer">Open Peeps <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
+  <dialog id="modal" aria-labelledby="modal-title"><div id="modal-body"></div></dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>
