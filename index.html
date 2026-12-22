@@ -10,6 +10,7 @@
   <script defer src="assets/neighbors.js"></script>
   <script defer src="model.js"></script>
   <script defer src="portrait.js"></script>
+  <script defer src="index.js"></script>
   <script defer src="studio.js"></script>
 </head>
 <body>
@@ -34,6 +35,11 @@
         <button id="expand" class="controls"></button>
       </div>
       <div class="actions"><button id="shuffle"></button><button id="reset"></button></div>
+      <form id="seedForm" autocomplete="off">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h16M3 16h16M10 3 6 21M18 3l-4 18"/></svg>
+        <input id="seed" type="text" maxlength="128" spellcheck="false" autocapitalize="off">
+        <button id="seedAction" type="submit" disabled></button>
+      </form>
     </section>
     <section class="editor">
       <h1><span></span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 24C6 17 9 8 12 5M15 27Q23 16 30 13M20 35Q30 31 37 32"/></svg></h1>

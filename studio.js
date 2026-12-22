@@ -3,6 +3,8 @@
   const K=window.Kiyiz;
   const $=s=>document.querySelector(s);
   const icons={
+    arrow:'M4 12h16m-6-6 6 6-6 6',
+    link:'M9 15l6-6M7 12l-2 2a4 4 0 0 0 6 6l3-3M17 12l2-2a4 4 0 0 0-6-6l-3 3',
     globe:'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/>',
     heart:'M20.6 5.7a5.5 5.5 0 0 0-7.8 0L12 6.5l-.8-.8a5.5 5.5 0 0 0-7.8 7.8L12 22l8.6-8.5a5.5 5.5 0 0 0 0-7.8Z',
     chevron:'m6 9 6 6 6-6',download:'M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4',
@@ -24,6 +26,7 @@
     ru:{language:'Язык',favorites:'Избранное',download:'Скачать',undo:'Отменить',redo:'Повторить',expand:'На весь экран',shuffle:'Случайный образ',reset:'Сбросить',title:'Собери персонажа',tagline:'Конструктор персонажей',preview:'Твой персонаж',like:'В избранное',unlike:'Убрать из избранного',background:'Цвет фона',lock:'Не менять при перемешивании',unlock:'Разрешить перемешивание',locked:'Закреплено при перемешивании',unlocked:'Закрепление снято',close:'Закрыть',empty:'Нажми на сердечко у портрета, чтобы сохранить образ здесь.',clear:'Убрать всё',saved:'Добавлено в избранное',removed:'Убрано из избранного',failed:'Не удалось сохранить файл. Попробуй другой формат.',local:'Хранилище недоступно. Изменения сохранятся только до закрытия страницы.',transparent:'Прозрачный фон',ink:'Чёрно-белый',size:'Размер',export:'Скачать персонажа',none:'Без головного убора',original:'Исходный цвет',
       tabs:['Образы','Лицо','Волосы','Шапки','Одежда','Детали'],titles:['','Тон кожи','Цвет волос','Цвет убора','Цвет одежды','Аксессуары'],
       hairColors:['Чёрный','Тёмно-каштановый','Седой'],
+      phrase:'Имя или фраза',create:'Создать',link:'Ссылка',copy:'Скопировать ссылку с фразой',copied:'Ссылка скопирована',
       outfit:['Худи с сумкой','Футболка Бишкек','Куртка и Шоро','Чапан','Жилет Ала-Арча','Чыптама','Спортивный костюм','Фартук и абрикосы','Куртка и аркан','Жилет и пиала','Свитер и ягнёнок','Жилет и комуз',
         'Платье из атласа','Полосатый чапан','Джинсовка и сумка','Рубашка и книга','Блуза с вышивкой','Узорный жилет','Бархатный камзол','Пальто и шарф','Свитшот и скетчбук','Рубашка и чай','Вышиванка','Ветровка и камера',
         'Свитшот Иссык-Куль','Лыжная куртка и маска','Чапан и тумар','Футболка с түндүком','Свитер и шырдак','Форма для көк-бөрү','Жилет и коралловые бусы','Дождевик и улов',
@@ -38,6 +41,7 @@
     ky:{language:'Тил',favorites:'Тандалгандар',download:'Жүктөө',undo:'Артка',redo:'Кайталоо',expand:'Толук экран',shuffle:'Кокус образ',reset:'Кайтаруу',title:'Каарманыңды түз',tagline:'Каарман түзгүч',preview:'Сенин каарманың',like:'Тандалгандарга кошуу',unlike:'Тандалгандардан алып салуу',background:'Фондун түсү',lock:'Аралаштырганда өзгөртпөө',unlock:'Аралаштырууга уруксат берүү',locked:'Аралаштырганда өзгөрбөйт',unlocked:'Бекитүү алынды',close:'Жабуу',empty:'Образды сактоо үчүн сүрөттөгү жүрөкчөнү бас.',clear:'Баарын тазалоо',saved:'Тандалгандарга кошулду',removed:'Алып салынды',failed:'Файл сакталган жок. Башка форматты танда.',local:'Өзгөрүүлөр барак жабылганга чейин гана сакталат.',transparent:'Тунук фон',ink:'Ак-кара',size:'Өлчөмү',export:'Каарманды жүктөө',none:'Баш кийимсиз',original:'Баштапкы түс',
       tabs:['Образдар','Жүз','Чач','Баш кийим','Кийим','Деталдар'],titles:['','Теринин өңү','Чачтын түсү','Баш кийимдин түсү','Кийимдин түсү','Аксессуарлар'],
       hairColors:['Кара','Кара күрөң','Ак чач'],
+      phrase:'Ат же сөз айкашы',create:'Түзүү',link:'Шилтеме',copy:'Сөз айкашы бар шилтемени көчүрүү',copied:'Шилтеме көчүрүлдү',
       outfit:['Сумкалуу худи','Бишкек футболкасы','Күрмө жана Шоро','Чапан','Ала-Арча кемзели','Чыптама','Спорттук кийим','Алжапкыч жана өрүк','Күрмө жана аркан','Кемзел жана чыны','Свитер жана козу','Кемзел жана комуз',
         'Атлас көйнөк','Чаар чапан','Жынсы күрмө жана сумка','Көйнөк жана китеп','Саймалуу көйнөк','Оймолуу кемсел','Баркыт кемсел','Пальто жана моюн орогуч','Свитшот жана альбом','Көйнөк жана чай','Украин саймалуу көйнөгү','Күрмө жана камера',
         'Ысык-Көл свитшоту','Лыжа күрмөсү жана көз айнек','Чапан жана тумар','Түндүк түшүрүлгөн футболка','Свитер жана шырдак','Көк бөрү формасы','Кемсел жана шуру','Жамынгыч жана балык',
@@ -57,13 +61,28 @@
   const drafts={female:first('female'),male:first('male')};
   let lang='ru', state=drafts.female, saved=[],tab='looks', history=[],future=[];
   const locks=new Set();
+  const seedInput=$('#seed');
+  const validSeed=s=>typeof s==='string' && s.length<=seedInput.maxLength && !!s.trim() && !/[\r\n]/.test(s);
+  const seeded=(seed,gender,bg)=>({...K.fromSeed(seed,gender),bg,seed});
+  function sharedPortrait(){
+    const params=new URLSearchParams(location.hash.slice(1));
+    const seed=params.get('seed'),gender=params.get('gender')||undefined;
+    if(!validSeed(seed) || (gender && !Object.hasOwn(K.profiles,gender)))return;
+    const bg=Number(params.get('bg'));
+    return seeded(seed.trim(),gender,Number.isInteger(bg) && bg>=0 && bg<K.backgrounds.length ? bg : 0);
+  }
   try {
     const data=JSON.parse(localStorage.getItem(store));
     if (data?.lang==='ky') lang='ky';
-    const restore=a=>K.restore(a,data?.palette!==2);
+    const restore=a=>{
+      const restored=K.restore(a,data?.palette!==2);
+      if(restored && validSeed(a.seed) && K.matches(restored,K.fromSeed(a.seed,restored.gender)))restored.seed=a.seed;
+      return restored;
+    };
     state=restore(data?.state) || state;
     if(Array.isArray(data?.saved)) saved=data.saved.map(restore).filter(Boolean);
   } catch { /* private windows may have no storage */ }
+  state=sharedPortrait()||state;
   let t=words[lang], timer;
   function notice(text){
     const n=$('#notice'); n.textContent=text; n.classList.add('visible');
@@ -90,6 +109,8 @@
     for(const button of document.querySelectorAll('[data-lang]')) button.setAttribute('aria-pressed',button.dataset.lang===lang);
     label('download','download',t.download);label('undo','undo');label('redo','redo');label('reset','reset',t.reset);label('shuffle','shuffle',t.shuffle);label('expand','expand');
     $('h1 span').textContent=t.title;$('#tagline').textContent=t.tagline;
+    seedInput.placeholder=t.phrase;
+    seedInput.setAttribute('aria-label',t.phrase);
     $('#profiles').setAttribute('aria-label',t.tabs[0]);
     for(const button of document.querySelectorAll('[data-profile]'))button.textContent=t[button.dataset.profile];
     $('#portrait').setAttribute('aria-label',t.preview);$('#backgrounds').setAttribute('aria-label',t.background);
@@ -163,6 +184,13 @@
   }
   function render(){
     const focused=focusId();
+    seedInput.value=state.seed||'';
+    seedAction();
+    if(location.hash && new URLSearchParams(location.hash.slice(1)).has('seed')){
+      const shared=sharedPortrait();
+      if(!shared || shared.seed!==state.seed || shared.gender!==state.gender || shared.bg!==state.bg)
+        window.history.replaceState(null,'',location.href.split('#')[0]);
+    }
     drafts[state.gender]=state;
     for(const button of document.querySelectorAll('[data-profile]'))button.setAttribute('aria-pressed',button.dataset.profile===state.gender);
     const person=K.gallery[state.outfit];
@@ -178,7 +206,12 @@
     favoriteButtons();panel();refocus(focused);
   }
   function commit(next){
-    if(K.matches(state,next,[...K.keys,'bg']))return;
+    // A manual edit or a locked shuffle no longer represents the original phrase.
+    if(next.seed && !K.matches(next,K.fromSeed(next.seed,next.gender))){
+      next={...next};
+      delete next.seed;
+    }
+    if(K.matches(state,next,[...K.keys,'bg','seed']))return;
     history.push(state);if(history.length>100)history.shift();future=[];state=next;render();persist();
   }
   function travel(from,to){if(from.length){to.push(state);state=from.pop();render();persist();}}
@@ -190,10 +223,54 @@
     if(K.matches(state,initial,[...K.keys,'bg'])) render();
     else commit(initial);
   });
-  click('shuffle',()=>commit(K.shuffle(state,locks)));
+  function seedAction(){
+    const text=seedInput.value.trim(), share=text && text===state.seed;
+    const button=$('#seedAction');
+    button.disabled=!text;
+    button.innerHTML=share?icon('link')+t.link:t.create+icon('arrow');
+    button.title=share?t.copy:t.create;
+    button.setAttribute('aria-label',button.title);
+  }
+  seedInput.addEventListener('input',seedAction);
+  $('#seedForm').onsubmit=async e=>{
+    e.preventDefault();
+    const seed=seedInput.value.trim();
+    if(!validSeed(seed))return;
+    if(seed!==state.seed){
+      commit(seeded(seed,state.gender,state.bg));
+      seedInput.blur();
+      return;
+    }
+    const base=location.protocol==='file:'?'https://snqb.github.io/kykenchiki/':location.origin+location.pathname;
+    const link=base+'#'+new URLSearchParams({seed,gender:state.gender,bg:state.bg});
+    try{
+      await navigator.clipboard.writeText(link);
+      notice(t.copied);
+    }catch{
+      open('share',t.copy,'<input readonly id="shareUrl">');
+      $('#shareUrl').value=link;
+      $('#shareUrl').select();
+    }
+  };
+  window.addEventListener('hashchange',()=>{
+    const next=sharedPortrait();
+    if(next)commit(next);
+  });
+  click('shuffle',()=>{
+    const next=locks.size?K.shuffle(state,locks):seeded(window.Kykenchiki.randomSeed(),state.gender,state.bg);
+    commit(next);
+  });
   click('profiles',e=>{
     const gender=e.target.closest('[data-profile]')?.dataset.profile;
-    if(gender && gender!==state.gender)commit({...drafts[gender],bg:state.bg});
+    if(gender && gender!==state.gender){
+      const pending=seedInput.value;
+      commit({...drafts[gender],bg:state.bg});
+      // Let the same phrase be applied to another profile without overwriting its draft.
+      if(pending && !state.seed){
+        seedInput.value=pending;
+        seedAction();
+      }
+    }
   });
   click('like',()=>{
     const i=savedIndex();if(i<0) saved.unshift(state);else saved.splice(i,1);
@@ -228,7 +305,7 @@
     const b=e.target.closest('[data-lang]');if(b){lang=b.dataset.lang;languages(false);setup();persist();$('#language').focus();}
   });
   document.addEventListener('keydown',e=>{
-    if(modal.open)return;
+    if(modal.open || e.target===seedInput)return;
     if(e.key==='Escape')languages(false);
     if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'){e.preventDefault();$(e.shiftKey?'#redo':'#undo').click();}
   });

@@ -1,6 +1,7 @@
 // Additional Kiyiz vector layers. Coordinates follow the same head and wrist anchors as parts.js.
 (() => {
-  const P=window.KiyizParts;
+  const commonJS=typeof module!=='undefined' && module.exports;
+  const P=commonJS?require('./parts.js'):window.KiyizParts;
   const black='#19191c',white='#fffdf7',gold='#ffb931',red='#ee5136',teal='#108674',blue='#2b59c3';
   const cloth='@cloth',fold='@fold';
   const p=(d,c=black,w=0,stroke=black)=>`<path d="${d}" fill="${c}"${w?` stroke="${stroke}" stroke-width="${w}"`:''}/>`;
@@ -218,4 +219,5 @@
     p('M80 237L94 184Q125 190 145 208Q156 248 80 237Z',cloth,3.2)+p('M87 200L91 181Q121 181 146 204L142 221Q122 203 87 200Z',white,2.8);
   add('#925135','#612f23',body(1)+neck+p('M-18 116Q-9 90 19 94Q37 137 55 152Q75 133 78 100Q98 95 119 123Q97 152 71 179L56 240H34L45 177Z',white,3.3)+
     l('M10 117L50 167L92 117M2 133L17 153M82 152L96 133',3.3,'#ac6d3e')+buttons,crook+grip,true);
+  if(commonJS) module.exports=P;
 })();

@@ -1,5 +1,6 @@
-window.Kiyiz = (() => {
-  const parts = window.KiyizParts;
+(() => {
+  const commonJS=typeof module!=='undefined' && module.exports;
+  const parts=commonJS?require('./assets/neighbors.js'):window.KiyizParts;
   const skins = ['#fffdf7','#ffdfc2','#f9c395','#eeac74','#d98c58','#b86b42','#8a4b35','#603729'];
   const hairColors = ['#19191c','#49312a','#bcb7ad'];
   const dyes = [null, '#ee5136','#ad3654','#efa82c','#508261','#178982','#355cc1','#7963aa','#343743'];
@@ -114,8 +115,6 @@ window.Kiyiz = (() => {
     }
     return change(base,b);
   }
-  const pick=list=>list[Math.floor(Math.random()*list.length)];
-  const index=key=>Math.floor(Math.random()*limits[key]);
   // A traditional outfit can also be worn bareheaded; don't mix unrelated regalia on shuffle.
   const pairs={
     3:[1,5,15],5:[2],7:[4],8:[1,5,15],9:[6,14],11:[2],12:[9],13:[10],15:[11],
@@ -124,12 +123,6 @@ window.Kiyiz = (() => {
   };
   const casual=[3,7,8];
   const fits=(outfit,hat)=>!hat || (pairs[outfit]||casual).includes(hat);
-  // Weight the source wardrobe, not the person's skin, hair or identity.
-  function pickOutfit(outfits) {
-    const local=outfits.filter(i=>gallery[i].kyrgyz);
-    if(!local.length || local.length===outfits.length)return pick(outfits);
-    return pick(Math.random()<.75?local:outfits.filter(i=>!gallery[i].kyrgyz));
-  }
   function choices(a,locks) {
     const outfits=options(a,'outfit').filter(i=>(!locks.has('hat') || fits(i,a.hat)) &&
       !(i===10 && ((locks.has('extras') && a.beard) || (locks.has('face') && a.face===6))));
@@ -139,29 +132,37 @@ window.Kiyiz = (() => {
   }
   const canShuffle=(a,locks)=>['face','hair','extras','outfit'].some(k=>!locks.has(k)) ||
     (!locks.has('hat') && choices(a,locks).hats.some(i=>i!==a.hat));
-  function shuffle(a,locks=new Set()) {
+  function shuffle(a,locks=new Set(),random=Math.random) {
+    const pick=list=>list[Math.floor(random()*list.length)];
+    const index=key=>Math.floor(random()*limits[key]);
     const b={...a};
     const pool=choices(a,locks);
-    if(!locks.has('outfit')) {b.outfit=pickOutfit(pool.outfits);b.dye=Math.random()<.5?0:index('dye');}
+    if(!locks.has('outfit')) {
+      // Weight the source wardrobe, not the person's skin, hair or identity.
+      const local=pool.outfits.filter(i=>gallery[i].kyrgyz);
+      const others=pool.outfits.filter(i=>!gallery[i].kyrgyz);
+      b.outfit=pick(!others.length || (local.length && random()<.75) ? local : others);
+      b.dye=random()<.5?0:index('dye');
+    }
     // The two darkest swatches remain available manually. Daniel is the single dark-skinned preset.
     const faces=options(b,'face').filter(i=>!(i===7 && locks.has('extras') && b.beard));
     if(!locks.has('face')) {b.face=pick(faces);b.skin=pick([1,1,2,2,2,2,3,3,3,4,4,5]);}
     if(!locks.has('hair')) {
       const older=b.face===5 || b.face===6;
       const styles=options(b,'hair');
-      b.hair=pick(b.gender==='male' && !older && Math.random()<.8 ? styles.filter(i=>i!==7 && i!==11) : styles);
-      b.hairColor=older && Math.random()<.7 ? 2 : Math.random()<.8 ? 0 : 1;
+      b.hair=pick(b.gender==='male' && !older && random()<.8 ? styles.filter(i=>i!==7 && i!==11) : styles);
+      b.hairColor=older && random()<.7 ? 2 : random()<.8 ? 0 : 1;
     }
     if(!locks.has('hat')) {
       const available=pool.hats.filter(i=>i && fits(b.outfit,i));
-      b.hat=available.length && Math.random()<.58 ? pick(available) : 0;
-      b.hatColor=b.hat && b.hat!==14 && Math.random()<.35 ? index('hatColor') : 0;
+      b.hat=available.length && random()<.58 ? pick(available) : 0;
+      b.hatColor=b.hat && b.hat!==14 && random()<.35 ? index('hatColor') : 0;
     }
     if(!locks.has('extras')) {
       for(const [key,chance] of Object.entries({eyes:.32,ears:.46,cheeks:.58,beard:.32})) {
         let allowed=options(b,key);
         if(key==='beard' && b.face!==6)allowed=allowed.filter(v=>v!=='white');
-        b[key]=allowed.length && Math.random()<chance ? pick(allowed) : '';
+        b[key]=allowed.length && random()<chance ? pick(allowed) : '';
       }
       if(b.hat && b.ears==='phones') b.ears='';
       if([2,7].includes(b.face)) b.beard='';
@@ -179,5 +180,7 @@ window.Kiyiz = (() => {
     }
     return b;
   }
-  return {parts,skins,hairColors,dyes,backgrounds,hats,groups,extras,empty,presets,gallery,profiles,options,limits,keys,matches,valid,change,restore,shuffle,canShuffle};
+  const model={parts,skins,hairColors,dyes,backgrounds,hats,groups,extras,empty,presets,gallery,profiles,options,limits,keys,matches,valid,change,restore,shuffle,canShuffle};
+  if(commonJS) module.exports=model;
+  else window.Kiyiz=model;
 })();

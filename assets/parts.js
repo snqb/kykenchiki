@@ -1,6 +1,7 @@
 // Vector layers: original Kyrgyz portraits with CC0 faces from Open Peeps by Pablo Stanley.
 // All parts use the same neck anchor. @tokens are filled by the renderer.
-window.KiyizParts = {
+(() => {
+const parts = {
   "outfits": [
     {
       "color": "#f34c32",
@@ -177,3 +178,6 @@ window.KiyizParts = {
   "tie": "<g><path d=\"M7 57C5 46 17 36 30 27Q18 28 13 12Q22 6 42 15Q47 10 57 15Q67 3 79 1Q76 19 64 21Q51 19 42 28Q24 46 19 62L12 62Z\" fill=\"#f34c32\" stroke=\"#19191c\" stroke-width=\"2.6\"/><path d=\"M31 27L43 26Q42 21 44 14M57 15Q60 16 61 20M33 18Q38 18 43 21M62 14L70 10M11 59Q14 48 24 40\" fill=\"none\" stroke=\"#19191c\" stroke-width=\"2.3\"/><circle cx=\"24\" cy=\"16\" r=\"2.2\" fill=\"#fffdf7\"/><circle cx=\"51\" cy=\"20\" r=\"2.2\" fill=\"#fffdf7\"/><circle cx=\"27\" cy=\"37\" r=\"2.1\" fill=\"#fffdf7\"/><circle cx=\"16\" cy=\"49\" r=\"2.1\" fill=\"#fffdf7\"/></g>",
   "ear": "<circle cx=\"18\" cy=\"77\" r=\"3.2\" fill=\"#efb445\" stroke=\"#19191c\" stroke-width=\"1.8\"/><path d=\"M17 79L17 85\" fill=\"none\" stroke=\"#19191c\" stroke-width=\"1.6\"/><path d=\"M17 82Q10 93 17 93Q24 93 17 82Z\" fill=\"#f7e9cc\" stroke=\"#19191c\" stroke-width=\"1.9\"/>"
 };
+if(typeof module!=='undefined' && module.exports) module.exports=parts;
+else window.KiyizParts=parts;
+})();

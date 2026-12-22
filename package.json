@@ -1,0 +1,29 @@
+{
+  "name": "kykenchiki",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Generate SVG portraits inspired by Kyrgyzstan from a name or phrase.",
+  "homepage": "https://snqb.github.io/kykenchiki/",
+  "repository": "github:snqb/kykenchiki",
+  "type": "commonjs",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "model.js",
+    "portrait.js",
+    "assets/parts.js",
+    "assets/neighbors.js"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": ["avatar", "svg", "character", "kyrgyzstan", "seed"]
+}

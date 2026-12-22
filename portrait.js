@@ -1,5 +1,6 @@
 (() => {
-  const K=window.Kiyiz, P=K.parts;
+  const commonJS=typeof module!=='undefined' && module.exports;
+  const K=commonJS?require('./model.js'):window.Kiyiz, P=K.parts;
   const ink='#19191c';
   const path=(d,fill=ink,w=0,stroke=ink)=>`<path d="${d}" fill="${fill}"${w?` stroke="${stroke}" stroke-width="${w}"`:''}/>`;
   const line=(d,w=2,c=ink)=>path(d,'none',w,c);
@@ -94,7 +95,7 @@
     return assembled.replace(/@(\w+)/g,(_,key)=>colors[key]);
   }
   const svg=(box,content,size=512)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="${box}" stroke-linejoin="round" stroke-linecap="round">${content}</svg>`;
-  function artwork(a,mode='canvas') {
+  function artwork(a,mode='canvas',{size=512,background=K.backgrounds[a.bg]}={}) {
     const zoom=mode==='head';
     let y=a.hat?top[a.hat]:hairTop[a.hair];
     if(!zoom && [4,10].includes(a.outfit)) y-=8;
@@ -109,10 +110,10 @@
     }
     const scale=Math.min(1.39,398/(245-y));
     const transform=`translate(256 ${435-scale*245}) scale(${scale}) translate(-48 0)`;
-    const bg=K.backgrounds[a.bg];
-    const backdrop=bg?`<rect width="512" height="512" fill="${bg}"/>`:'';
+    const backdrop=background?`<rect width="512" height="512" fill="${background}"/>`:'';
     const credit='<title>Kiyiz</title><desc>Characters of Kyrgyzstan with CC0 Open Peeps elements by Pablo Stanley.</desc>';
-    return svg('0 0 512 512',credit+backdrop+`<g transform="${transform}">${body}</g>`);
+    return svg('0 0 512 512',credit+backdrop+`<g transform="${transform}">${body}</g>`,size);
   }
   Object.assign(K,{artwork,palette});
+  if(commonJS) module.exports=K;
 })();
